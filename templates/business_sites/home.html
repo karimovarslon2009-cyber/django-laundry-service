@@ -1,0 +1,39 @@
+{% extends "business_sites/base.html" %}
+{% load static %}
+{% block title %}{{ site.title }}: {{ site.hero }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1>{{ site.hero }}</h1>
+      <p class="lead">{{ site.description }}</p>
+      <a class="btn" href="{% url 'contact' %}">{{ site.labels.cta }}</a>
+    </div>
+    <div class="label" data-picker>
+      <p class="label-title">Kiyim yorlig‘idagi belgini tanlang</p>
+      <div class="symbols" role="group" aria-label="Parvarish belgilari">
+        <button type="button" data-pick="w30" aria-pressed="true" aria-label="Tog‘ora, 30"><svg viewBox="0 0 48 48"><path d="M6 16l5 22h26l5-22"/><path d="M6 16q6 6 12 0t12 0 12 0"/><text x="24" y="33">30</text></svg></button>
+        <button type="button" data-pick="hand" aria-label="Qo‘lda yuvish"><svg viewBox="0 0 48 48"><path d="M6 16l5 22h26l5-22"/><path d="M18 30v-10m4 10v-12m4 12v-11m4 11v-8"/></svg></button>
+        <button type="button" data-pick="nobleach" aria-label="Oqartirmang"><svg viewBox="0 0 48 48"><path d="M24 8l18 32H6z"/><path d="M8 8l32 32M40 8L8 40"/></svg></button>
+        <button type="button" data-pick="iron2" aria-label="Dazmol, ikki nuqta"><svg viewBox="0 0 48 48"><path d="M8 36h34l-4-16H18q-10 0-10 16z"/><circle cx="22" cy="29" r="2"/><circle cx="30" cy="29" r="2"/></svg></button>
+        <button type="button" data-pick="dry" aria-label="Kimyoviy tozalash"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><text x="24" y="30">P</text></svg></button>
+        <button type="button" data-pick="notumble" aria-label="Barabanda quritmang"><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32"/><circle cx="24" cy="24" r="11"/><path d="M8 8l32 32M40 8L8 40"/></svg></button>
+      </div>
+      <div class="meaning">
+        <p data-panel="w30"><b>30 °C da yuvish.</b> Paxta aralash va rangli kiyimlar. Biz alohida rang bo‘yicha saralab yuvamiz.</p>
+        <p data-panel="hand" hidden><b>Faqat qo‘lda yuvish.</b> Jun, ipak, kashta. Mashinada emas, qo‘lda ehtiyot bilan yuvamiz.</p>
+        <p data-panel="nobleach" hidden><b>Oqartiruvchi ishlatilmaydi.</b> Kislorodli yumshoq vositalardan foydalanamiz.</p>
+        <p data-panel="iron2" hidden><b>O‘rtacha haroratda dazmollash.</b> 150 °C gacha, shoyi va sintetika aralash.</p>
+        <p data-panel="dry" hidden><b>Kimyoviy tozalash.</b> Kostyum va paltolar uchun. <a href="{% url 'contact' %}?service_type=Kimyoviy+tozalash">Kimyoviy tozalashga berish</a></p>
+        <p data-panel="notumble" hidden><b>Barabanda quritilmaydi.</b> Tekis yoyib, havoda quritamiz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap block">
+  <div class="block-head"><h2>Narxlar</h2><p>Kilogramm yoki dona uchun.</p></div>
+  <div class="groups">{% include "business_sites/_items.html" %}</div>
+</section>
+{% include "business_sites/_faq.html" %}
+{% include "business_sites/_visit.html" %}
+{% endblock %}
